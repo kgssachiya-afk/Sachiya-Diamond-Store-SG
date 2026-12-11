@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06152f">
+<title>SACHIYA DIAMOND STORE SG</title>
+<style>
+:root{--navy:#06152f;--blue:#0b2c60;--blue2:#124b91;--cyan:#62e5ff;--gold:#ffd36a;--muted:#b6c9e8;--panel:rgba(7,24,52,.91)}
+*{box-sizing:border-box}
+body{margin:0;color:#f5f9ff;font-family:Arial,"Noto Sans Sinhala",sans-serif;min-height:100vh;background:
+radial-gradient(ellipse at 15% 8%,#1a6cb5a8 0,transparent 34%),
+radial-gradient(ellipse at 90% 30%,#164f9c88 0,transparent 35%),
+linear-gradient(145deg,#041027,#082858 55%,#030d20);background-attachment:fixed;position:relative;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:
+linear-gradient(135deg,transparent 46%,#7beaff 47%,#7beaff 49%,transparent 50%),
+linear-gradient(45deg,transparent 46%,#4aa8ff 47%,#4aa8ff 49%,transparent 50%);
+background-size:86px 86px;background-position:0 0,43px 43px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+body:after{content:"◇     ✧       ◈       ◇       ✦      ◇";position:fixed;inset:12% -5% auto;white-space:pre;font-size:clamp(30px,7vw,80px);letter-spacing:22px;color:#8deaff;opacity:.08;transform:rotate(-13deg);pointer-events:none}
+body{background:radial-gradient(ellipse at 15% 8%,#40c9ff55 0,transparent 34%),radial-gradient(ellipse at 90% 30%,#698dff44 0,transparent 35%),linear-gradient(145deg,#061226,#0b2850 55%,#07152d)}
+.panel,.product,.formpanel{backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);background:linear-gradient(135deg,#ffffff20,#b6dcff0a);border:1px solid #c5e8ff48;box-shadow:inset 0 1px 0 #ffffff28,0 14px 40px #0005}
+
+header{text-align:center;padding:30px 16px 22px;position:relative}
+.logo{width:76px;height:76px;margin:auto;border-radius:24px;display:grid;place-items:center;font-weight:1000;font-size:28px;color:#dffaff;border:2px solid #8ceeff;background:linear-gradient(145deg,#1a75bd,#061d45);box-shadow:0 0 28px #36cfff66,inset 0 0 18px #6deaff44}
+h1{font-size:clamp(25px,6vw,40px);margin:13px 0 5px;letter-spacing:1px;text-shadow:0 0 20px #4bcfff70}
+.subtitle{margin:0;color:#bfeaff;letter-spacing:2px;font-size:12px}
+main{max-width:960px;margin:auto;padding:8px 16px 40px;position:relative}
+.panel{background:var(--panel);border:1px solid #3979b8;border-radius:20px;box-shadow:0 14px 42px #0006,0 0 24px #0c7bc522;backdrop-filter:blur(8px)}
+.intro{padding:16px;line-height:1.7;color:#e1f3ff;font-size:14px}
+h2{font-size:20px;margin:24px 0 14px}
+.products{display:grid;grid-template-columns:1fr;gap:14px}
+.product{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:13px;padding:13px;border-radius:20px;transition:.2s}
+.product:hover{transform:translateY(-2px);border-color:#8beaff}
+.product.selected{border:1px solid #ffdc81;box-shadow:0 0 24px #ffd36a40,inset 0 0 22px #ffd36a12}
+.product img{width:104px;height:104px;object-fit:cover;display:block;border-radius:15px;border:1px solid #ffffff44}
+.details{padding:5px 0}.name{font-weight:900;font-size:19px}.duration{color:var(--muted);font-size:12px;margin-top:4px}
+.price{font-size:24px;font-weight:1000;color:var(--gold);margin-top:9px}
+.actions{display:flex;flex-direction:column;align-items:center;gap:10px}
+.qty{display:flex;align-items:center;gap:8px;padding:5px;border:1px solid #c5e8ff55;border-radius:14px;background:#071a35aa}
+.qty button{width:30px;height:30px;margin:0;padding:0;border-radius:9px;background:#d9f4ff;color:#092344;font-size:20px;line-height:1}
+.qty output{min-width:18px;text-align:center;font-weight:900}
+.order-now{width:auto;min-width:105px;margin:0;padding:11px 13px;border-radius:12px;background:linear-gradient(100deg,#2bd5ad,#37bff2);color:#04162a;font-size:13px;font-weight:900;white-space:nowrap}
+.product.selected .order-now{background:linear-gradient(100deg,#ffe18b,#ffbf55)}
+.fieldrow{display:flex;gap:8px;align-items:stretch}
+.fieldrow input{flex:1;min-width:0}
+.lookup-btn{width:auto;margin:0;padding:0 13px;font-size:12px;white-space:nowrap;background:linear-gradient(100deg,#7de6ff,#b7d6ff);color:#062044}
+.lookup-status{font-size:12px;color:#bfeaff;margin-top:7px;min-height:18px}
+@media(max-width:520px){.product{grid-template-columns:82px minmax(0,1fr);gap:10px;padding:10px}.product img{width:82px;height:82px}.actions{grid-column:1/-1;flex-direction:row;justify-content:space-between}.order-now{flex:1}.price{font-size:22px}.name{font-size:17px}.fieldrow{flex-direction:column}.lookup-btn{width:100%;padding:12px}}
+#selectedLine{color:var(--gold);font-weight:700;margin:14px 0 0;min-height:20px}
+.formpanel{margin-top:24px;padding:18px}
+label{display:block;font-size:14px;margin:14px 0 7px;color:#e1efff}
+input,textarea{width:100%;border:1px solid #3c6b9b;background:#06152d;color:white;border-radius:11px;padding:13px;font-size:15px;outline:none}
+input:focus,textarea:focus{border-color:var(--cyan)}
+.payments{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pay-option{display:flex;align-items:center;gap:9px;padding:13px;border:1px solid #3c6b9b;border-radius:13px;background:#0b2346;cursor:pointer}
+.pay-option:has(input:checked){border:2px solid var(--gold);background:#173b63}
+.pay-option input{width:18px;height:18px;accent-color:#ffd36a;margin:0}
+.pay-title{font-weight:800}.pay-sub{font-size:11px;color:#b6c9e8;margin-top:3px}
+.paynote{font-size:12px;color:#bfd5f1;line-height:1.6;margin-top:12px;background:#0a1d39;border-radius:12px;padding:12px}
+button{width:100%;border:0;border-radius:13px;padding:15px;margin-top:18px;background:linear-gradient(90deg,#27d5a1,#1bb6e7);color:#04162a;font-size:16px;font-weight:900;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:12px;color:#b6c9e8;line-height:1.7;margin-top:12px}
+footer{text-align:center;color:#9bb6d6;font-size:12px;padding:0 15px 25px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SG</div>
+  <h1>SACHIYA DIAMOND STORE SG</h1>
+  <p class="subtitle">FREE FIRE MEMBERSHIP TOP-UP</p>
+</header>
+<main>
+  <div class="panel intro">💎 සාදරයෙන් පිළිගනිමු! මුලින් Player ID එක ඇතුළත් කර Player Name එක පරීක්ෂා කරන්න. ඉන්පසු අවශ්‍ය Membership ගණන තෝරා Order කරන්න.</div>
+
+
+  <section class="panel formpanel" id="accountPanel" style="margin-top:18px">
+    <h2 style="margin-top:0">🔐 S Points Account</h2>
+    <div id="authSignedOut">
+      <label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="ඔබගේ Email ලිපිනය">
+      <label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="අවම අකුරු 8ක්">
+      <label for="authName">Name (Sign Up සඳහා)</label><input id="authName" autocomplete="name" placeholder="ඔබගේ නම">
+      <div class="fieldrow" style="margin-top:12px"><button type="button" id="signInBtn" style="margin:0">Login</button><button type="button" id="signUpBtn" style="margin:0;background:linear-gradient(90deg,#6ba9ff,#a6c8ff)">Create Account</button></div>
+      <p class="hint">S Points ලබාගැනීමට account එකක් අවශ්‍යයි. Password එක වෙනත් කිසිවෙකුට දෙන්න එපා.</p>
+    </div>
+    <div id="authSignedIn" hidden>
+      <p id="welcomeUser" style="color:#bfeaff"></p>
+      <div class="panel" style="padding:15px;border-radius:15px;background:#071a35aa">
+        <div style="color:#b6c9e8;font-size:13px">YOUR S POINTS BALANCE</div>
+        <div id="walletBalance" style="font-size:32px;font-weight:1000;color:#ffd36a;margin-top:5px">0 S Points</div>
+      </div>
+      <button type="button" id="signOutBtn" style="background:linear-gradient(90deg,#49617f,#6b7d96)">Logout</button>
+    </div>
+    <div id="authStatus" class="hint" role="status">Supabase සම්බන්ධ කිරීමෙන් පසු Login / Sign Up භාවිතා කළ හැකියි.</div>
+  </section>
+
+  <section class="panel formpanel" id="pointsPanel" style="margin-top:18px" hidden>
+    <h2 style="margin-top:0">💠 Redeem S Code</h2>
+    <label for="sCodeInput">ඔබට ලැබුණු S Code එක</label>
+    <input id="sCodeInput" autocomplete="off" placeholder="උදා: SG-AB12-CD34" style="text-transform:uppercase">
+    <button type="button" id="redeemBtn">Add S Points</button>
+    <p class="hint">එක් S Code එකක් භාවිතා කළ හැක්කේ එක් වරක් පමණයි.</p>
+    <h2>🧾 Upload Payment Receipt</h2>
+    <label for="receiptAmount">ගෙවූ මුදල (රු.)</label><input id="receiptAmount" type="number" min="1" step="1" placeholder="උදා: 500">
+    <label for="rfNumber">eZ Cash RF Number</label><input id="rfNumber" autocomplete="off" placeholder="Receipt එකේ RF Number එක">
+    <label for="receiptMethod">Payment Method</label>
+    <select id="receiptMethod" style="width:100%;border:1px solid #3c6b9b;background:#06152d;color:white;border-radius:11px;padding:13px;font-size:15px"><option>eZ Cash</option><option>Bank Transfer</option><option>Binance</option></select>
+    <label for="receiptFile">Receipt Image / PDF (Max 5MB)</label><input id="receiptFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf">
+    <button type="button" id="submitReceiptBtn">Submit Receipt for Review</button>
+    <p class="hint">Receipt එක සහ RF Number එක පරීක්ෂා කර ගෙවීම තහවුරු වූ පසු පමණක් Admin විසින් S Code එකක් නිකුත් කරනු ඇත. RF Number එක පමණක් ගෙවීමේ සාක්ෂියක් ලෙස සලකන්නේ නැහැ.</p>
+    <h2>📜 Points History</h2><div id="pointsHistory" class="hint">History එක මෙහි පෙන්වයි.</div>
+  </section>
+
+  <section class="panel formpanel" id="adminPanel" style="margin-top:18px" hidden>
+    <h2 style="margin-top:0">🛡️ Admin Review Panel</h2>
+    <p class="hint">Receipt එකේ මුදල සහ RF Number එක eZ Cash / bank record එකෙන් තහවුරු කරලා පමණක් code එක නිකුත් කරන්න.</p>
+    <button type="button" id="refreshReceiptsBtn">Refresh Pending Receipts</button>
+    <div id="adminReceipts" class="hint">Pending receipts මෙහි පෙන්වයි.</div>
+  </section>
+
+  <section class="panel formpanel" style="margin-top:18px">
+    <h2 style="margin-top:0">👤 Player Details</h2>
+    <label for="playerId">Free Fire Player ID *</label>
+    <div class="fieldrow">
+      <input id="playerId" inputmode="numeric" autocomplete="off" placeholder="ඔබගේ Player ID එක" required>
+      <button class="lookup-btn" id="lookupBtn" type="button">Check Player Name</button>
+    </div>
+    <div class="lookup-status" id="lookupStatus">Player ID එක ඇතුළත් කර Check Player Name ඔබන්න.</div>
+    <label for="playerName">Player Name *</label>
+    <input id="playerName" autocomplete="off" placeholder="Game එකේ නම මෙතන පෙන්වයි / අවශ්‍ය නම් ඇතුළත් කරන්න" required>
+    <p class="hint">Name lookup එක third-party public profile service එකක් භාවිතා කරයි. Service එක වැඩ නොකළොත් Game එකේ පෙන්වන නම මෙතන අතින් ඇතුළත් කරන්න. Password හෝ OTP අවශ්‍ය නැහැ.</p>
+  </section>
+
+  <h2>💎 Membership Packages</h2>
+  <div class="products">
+    <article class="product" data-name="Weekly Lite" data-price="150" data-duration="7 Days">
+      <img src="https://xonmart.com/web/actions/media.php?path=Documents%2Fproduct_images%2Fimages_91193197%2Fimg_91193197_65054265.png" alt="Free Fire Weekly Lite membership" onerror="this.src='https://cdn.youcan.shop/stores/7931074255efce19bb1794234ca6f36c/products/h0SBF0XyOny03CeIKynsNt1GTfp1l4ePE7nbsnk3_md.png'">
+      <div class="details"><div class="name">Weekly Lite</div><div class="duration">7 Days Membership</div><div class="price">Rs. 150</div></div>
+      <div class="actions"><div class="qty"><button type="button" class="minus" aria-label="Decrease Weekly Lite quantity">−</button><output class="count">1</output><button type="button" class="plus" aria-label="Increase Weekly Lite quantity">+</button></div><button class="order-now" type="button">Order Now →</button></div>
+    </article>
+    <article class="product" data-name="Weekly" data-price="560" data-duration="7 Days">
+      <img src="https://raxgame.com/assets/kategori/0fe57840-4a04-4c8f-a84b-30875e2f66a0.webp" alt="Free Fire Weekly membership">
+      <div class="details"><div class="name">Weekly</div><div class="duration">7 Days Membership</div><div class="price">Rs. 560</div></div>
+      <div class="actions"><div class="qty"><button type="button" class="minus" aria-label="Decrease Weekly quantity">−</button><output class="count">1</output><button type="button" class="plus" aria-label="Increase Weekly quantity">+</button></div><button class="order-now" type="button">Order Now →</button></div>
+    </article>
+    <article class="product" data-name="Monthly" data-price="2800" data-duration="30 Days">
+      <img src="https://cdn.qukasoft.com/f/990724/cG96YWFtNG0vcUp3ZUdGckg4OG5icmdQYmNFPQ/p/montlhy-membership-free-fire-38494816-sw1024sh1024.png" alt="Free Fire Monthly membership">
+      <div class="details"><div class="name">Monthly</div><div class="duration">30 Days Membership</div><div class="price">Rs. 2,800</div></div>
+      <div class="actions"><div class="qty"><button type="button" class="minus" aria-label="Decrease Monthly quantity">−</button><output class="count">1</output><button type="button" class="plus" aria-label="Increase Monthly quantity">+</button></div><button class="order-now" type="button">Order Now →</button></div>
+    </article>
+  </div>
+  <p id="selectedLine" style="color:var(--gold);font-weight:700;min-height:20px">තවම package එකක් තෝරාගෙන නැත.</p>
+
+  <section class="panel formpanel" style="margin-top:20px">
+    <h2 style="margin-top:0">💳 Payment Method</h2>
+    <form id="requestForm">
+      <div class="payments">
+        <label class="pay-option"><input type="radio" name="payment" value="eZ Cash" required><span><span class="pay-title">📱 eZ Cash</span><span class="pay-sub">Mobile payment</span></span></label>
+        <label class="pay-option"><input type="radio" name="payment" value="Bank Transfer"><span><span class="pay-title">🏦 Bank Transfer</span><span class="pay-sub">Bank transfer</span></span></label>
+        <label class="pay-option"><input type="radio" name="payment" value="Binance"><span><span class="pay-title">🟡 Binance</span><span class="pay-sub">Binance payment</span></span></label>
+      </div>
+      <div class="paynote">💡 ගෙවීම් විස්තර WhatsApp හරහා තහවුරු කරගන්න. ගෙවීමෙන් පසු receipt / screenshot එක එම WhatsApp chat එකට attach කර එවන්න.</div>
+      <label for="note">අමතර විස්තර (Optional)</label>
+      <textarea id="note" rows="3" placeholder="අමතර සටහනක් තිබේ නම්..."></textarea>
+      <button id="sendBtn" type="submit" disabled>WhatsApp හරහා Order කරන්න</button>
+      <p class="hint">WhatsApp විවෘත වූ පසු message එක Send කරන්න. ඉන්පසු receipt එක photo එකක් ලෙස attach කර එවන්න. Game password හෝ OTP එවන්න එපා.</p>
+    </form>
+  </section>
+</main>
+<footer>මෙම HTML ගොනුව තවම public internet hosting එකකට upload කර නැත.<br>© SACHIYA DIAMOND STORE SG • Independent fan-made order request page. Not affiliated with Garena.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+const cards = [...document.querySelectorAll(".product")];
+const line = document.getElementById("selectedLine");
+const btn = document.getElementById("sendBtn");
+let selectedCard = null;
+
+function quantity(card) {
+  return Number(card.querySelector(".count").textContent);
+}
+function updateSummary() {
+  if (!selectedCard) {
+    line.textContent = "තවම package එකක් තෝරාගෙන නැත.";
+    btn.disabled = true;
+    return;
+  }
+  const q = quantity(selectedCard);
+  const total = Number(selectedCard.dataset.price) * q;
+  line.textContent = `තෝරාගත් package එක: ${selectedCard.dataset.name} × ${q} — Rs. ${total.toLocaleString("en-LK")}`;
+  btn.disabled = false;
+}
+function selectCard(card) {
+  cards.forEach(c => c.classList.remove("selected"));
+  card.classList.add("selected");
+  selectedCard = card;
+  updateSummary();
+}
+cards.forEach(card => {
+  card.querySelector(".minus").addEventListener("click", () => {
+    const out = card.querySelector(".count");
+    out.textContent = Math.max(1, quantity(card) - 1);
+    if (selectedCard === card) updateSummary();
+  });
+  card.querySelector(".plus").addEventListener("click", () => {
+    const out = card.querySelector(".count");
+    out.textContent = Math.min(99, quantity(card) + 1);
+    if (selectedCard === card) updateSummary();
+  });
+  card.querySelector(".order-now").addEventListener("click", () => {
+    selectCard(card);
+    document.querySelector(".formpanel:last-of-type").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
+
+document.getElementById("lookupBtn").addEventListener("click", async () => {
+  const uid = document.getElementById("playerId").value.trim();
+  const status = document.getElementById("lookupStatus");
+  const nameInput = document.getElementById("playerName");
+  if (!/^[0-9]{5,15}$/.test(uid)) {
+    status.textContent = "Player ID එකේ අංක 5–15 අතර තිබිය යුතුයි.";
+    return;
+  }
+  status.textContent = "Player Name සොයමින්...";
+  const lookup = document.getElementById("lookupBtn");
+  lookup.disabled = true;
+  try {
+    const response = await fetch("https://api2.nftoken.info/checkbanned?id=" + encodeURIComponent(uid), {
+      method: "GET",
+      headers: {"Accept":"application/json"}
+    });
+    if (!response.ok) throw new Error("Lookup service unavailable");
+    const data = await response.json();
+    const nickname = data.nickname || data?.basicInfo?.nickname || data?.AccountInfo?.AccountName;
+    if (!nickname) throw new Error("Nickname not returned");
+    nameInput.value = nickname;
+    status.textContent = "✓ Player Name හමු වුණා: " + nickname + " (නම හරිද බලන්න)";
+  } catch (error) {
+    status.textContent = "Player Name ස්වයංක්‍රීයව ලබාගත නොහැකි වුණා. Game එකේ නම Player Name කොටසට අතින් ඇතුළත් කරන්න.";
+  } finally {
+    lookup.disabled = false;
+  }
+});
+
+document.getElementById("requestForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const id = document.getElementById("playerId").value.trim();
+  const name = document.getElementById("playerName").value.trim();
+  const note = document.getElementById("note").value.trim();
+  const payment = document.querySelector('input[name="payment"]:checked')?.value;
+  if (!selectedCard) { alert("කරුණාකර package එකක් තෝරන්න."); return; }
+  if (!/^[0-9]{5,15}$/.test(id)) { alert("කරුණාකර නිවැරදි Player ID එකක් ඇතුළත් කරන්න."); return; }
+  if (!name) { alert("කරුණාකර Player Name එක ලබාගන්න හෝ අතින් ඇතුළත් කරන්න."); return; }
+  if (!payment) { alert("කරුණාකර payment method එකක් තෝරන්න."); return; }
+  const q = quantity(selectedCard);
+  const unit = Number(selectedCard.dataset.price);
+  const total = unit * q;
+  const money = "Rs. " + total.toLocaleString("en-LK");
+  const message = [
+    "💎 *SACHIYA DIAMOND STORE SG - ORDER REQUEST*","",
+    "*Package:* " + selectedCard.dataset.name,
+    "*Quantity:* " + q,
+    "*Unit Price:* Rs. " + unit.toLocaleString("en-LK"),
+    "*Total:* " + money,
+    "*Player ID:* " + id,
+    "*Player Name:* " + name,
+    "*Payment Method:* " + payment,
+    "*Note:* " + (note || "None"),"",
+    "කරුණාකර payment details එවන්න. ගෙවීමෙන් පසු receipt එක මේ WhatsApp chat එකට එවන්නම්."
+  ].join("\n");
+  window.location.href = "https://wa.me/94788826387?text=" + encodeURIComponent(message);
+});
+
+
+// --- Supabase S Points wallet ---
+let sb = null;
+let currentUser = null;
+let currentProfile = null;
+const $ = (id) => document.getElementById(id);
+const setAuthStatus = (message, isError=false) => { $('authStatus').textContent = message; $('authStatus').style.color = isError ? '#ffb7b7' : '#bfeaff'; };
+function makeSCode(){
+  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes=new Uint8Array(8); crypto.getRandomValues(bytes);
+  const raw=[...bytes].map(x=>alphabet[x%alphabet.length]).join('');
+  return 'SG-'+raw.slice(0,4)+'-'+raw.slice(4);
+}
+function escapeHtml(value){return String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function refreshWallet(){
+  if(!currentUser || !sb) return;
+  const {data:profile,error}=await sb.from('profiles').select('display_name,points,role').eq('id',currentUser.id).single();
+  if(error){setAuthStatus('Wallet ලබාගැනීමට නොහැකි වුණා: '+error.message,true);return;}
+  currentProfile=profile;
+  $('walletBalance').textContent=Number(profile.points).toLocaleString('en-LK')+' S Points';
+  $('welcomeUser').textContent='ආයුබෝවන්, '+(profile.display_name || currentUser.email);
+  $('adminPanel').hidden=profile.role!=='admin';
+  await refreshHistory();
+  if(profile.role==='admin') await loadAdminReceipts();
+}
+async function refreshHistory(){
+  const {data,error}=await sb.from('points_ledger').select('points,event_type,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(20);
+  if(error){$('pointsHistory').textContent='History load වුණේ නැහැ.';return;}
+  $('pointsHistory').innerHTML=data.length?data.map(x=>`<div style="padding:9px 0;border-bottom:1px solid #ffffff22">+${Number(x.points).toLocaleString('en-LK')} S Points · ${x.event_type==='code_redeem'?'S Code Redeem':'Adjustment'} <span style="float:right;color:#9bb6d6">${new Date(x.created_at).toLocaleDateString('en-LK')}</span></div>`).join(''):'තවම Points History එකක් නැහැ.';
+}
+async function showSession(session){
+  currentUser=session?.user||null;
+  $('authSignedOut').hidden=!!currentUser;
+  $('authSignedIn').hidden=!currentUser;
+  $('pointsPanel').hidden=!currentUser;
+  if(currentUser){await refreshWallet();setAuthStatus('Account එක සාර්ථකව සම්බන්ධයි.');}
+  else {$('adminPanel').hidden=true;currentProfile=null;setAuthStatus('S Points භාවිතා කිරීමට Login වන්න.');}
+}
+async function loadAdminReceipts(){
+  if(!currentUser || currentProfile?.role!=='admin') return;
+  const box=$('adminReceipts');box.textContent='Loading...';
+  const {data,error}=await sb.from('receipts').select('id,user_id,amount_lkr,rf_number,receipt_path,payment_method,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(50);
+  if(error){box.textContent='Receipts ලබාගැනීමට නොහැකි වුණා: '+error.message;return;}
+  if(!data.length){box.textContent='Pending receipts නැහැ.';return;}
+  box.innerHTML='';
+  for(const r of data){
+    const {data:linkData}=await sb.storage.from('store-receipts').createSignedUrl(r.receipt_path,300);
+    const item=document.createElement('div');item.style.cssText='padding:13px 0;border-bottom:1px solid #ffffff33';
+    item.innerHTML=`<b>Rs. ${Number(r.amount_lkr).toLocaleString('en-LK')}</b> · ${escapeHtml(r.payment_method)}<br>RF: <b>${escapeHtml(r.rf_number)}</b><br><small>Receipt ID: ${escapeHtml(r.id)}</small><br><small>User: ${escapeHtml(r.user_id)}</small><br>${linkData?.signedUrl?`<a href="${escapeHtml(linkData.signedUrl)}" target="_blank" rel="noopener" style="color:#8deaff">View receipt</a><br>`:''}<label>Points to issue</label><input type="number" min="1" step="1" value="${Number(r.amount_lkr)}" class="adminPoints" style="margin-bottom:8px"><button type="button" class="issueCodeBtn" style="margin-top:0">Verify & Issue S Code</button><button type="button" class="rejectReceiptBtn" style="margin-top:8px;background:#8a4350">Reject Receipt</button>`;
+    item.querySelector('.issueCodeBtn').addEventListener('click',async()=>{
+      const points=Number(item.querySelector('.adminPoints').value);
+      if(!Number.isSafeInteger(points)||points<1){alert('නිවැරදි Points ගණනක් ඇතුළත් කරන්න.');return;}
+      const code=makeSCode();
+      const {error}=await sb.rpc('admin_issue_s_code',{p_receipt_id:r.id,p_code:code,p_points:points});
+      if(error){alert('Code නිකුත් කළේ නැහැ: '+error.message);return;}
+      alert('S Code: '+code+'\nPoints: '+points+'\nමෙම Code එක Customer ට ආරක්ෂිතව යවන්න.');
+      await loadAdminReceipts();
+    });
+    item.querySelector('.rejectReceiptBtn').addEventListener('click',async()=>{
+      if(!confirm('මෙම receipt එක reject කරන්නද?'))return;
+      const {error}=await sb.rpc('admin_reject_receipt',{p_receipt_id:r.id});
+      if(error){alert(error.message);return;} await loadAdminReceipts();
+    });
+    box.appendChild(item);
+  }
+}
+
+if(window.supabase && window.SUPABASE_URL && window.SUPABASE_ANON_KEY && !window.SUPABASE_URL.includes('YOUR_') && !window.SUPABASE_ANON_KEY.includes('YOUR_')){
+  sb=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);
+  sb.auth.getSession().then(({data})=>showSession(data.session));
+  sb.auth.onAuthStateChange((_event,session)=>{showSession(session);});
+  $('signInBtn').addEventListener('click',async()=>{
+    const email=$('authEmail').value.trim(),password=$('authPassword').value;
+    if(!email||!password){setAuthStatus('Email සහ Password ඇතුළත් කරන්න.',true);return;}
+    const {error}=await sb.auth.signInWithPassword({email,password});
+    setAuthStatus(error?error.message:'Login සාර්ථකයි.',!!error);
+  });
+  $('signUpBtn').addEventListener('click',async()=>{
+    const email=$('authEmail').value.trim(),password=$('authPassword').value,name=$('authName').value.trim();
+    if(!email||password.length<8){setAuthStatus('නිවැරදි Email එකක් සහ අවම අකුරු 8ක Password එකක් ඇතුළත් කරන්න.',true);return;}
+    const {data,error}=await sb.auth.signUp({email,password,options:{data:{display_name:name}}});
+    setAuthStatus(error?error.message:(data.session?'Account එක සෑදුවා.':'Email එකට ලැබුණු confirmation link එකෙන් account එක තහවුරු කරන්න.'),!!error);
+  });
+  $('signOutBtn').addEventListener('click',async()=>{await sb.auth.signOut();});
+  $('redeemBtn').addEventListener('click',async()=>{
+    const code=$('sCodeInput').value.trim().toUpperCase();if(!code){setAuthStatus('S Code එක ඇතුළත් කරන්න.',true);return;}
+    $('redeemBtn').disabled=true;
+    const {data,error}=await sb.rpc('redeem_s_code',{p_code:code});
+    $('redeemBtn').disabled=false;
+    if(error){setAuthStatus(error.message,true);return;}
+    $('sCodeInput').value='';await refreshWallet();setAuthStatus('සාර්ථකයි! '+Number(data[0].added_points).toLocaleString('en-LK')+' S Points එකතු වුණා.');
+  });
+  $('submitReceiptBtn').addEventListener('click',async()=>{
+    const amount=Number($('receiptAmount').value),rf=$('rfNumber').value.trim(),file=$('receiptFile').files[0],method=$('receiptMethod').value;
+    if(!Number.isSafeInteger(amount)||amount<1||!rf||!file){setAuthStatus('මුදල, RF Number සහ Receipt file එක ඇතුළත් කරන්න.',true);return;}
+    if(file.size>5*1024*1024){setAuthStatus('File එක 5MB ට වඩා කුඩා විය යුතුයි.',true);return;}
+    const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=currentUser.id+'/'+crypto.randomUUID()+'-'+safeName;
+    $('submitReceiptBtn').disabled=true;
+    const upload=await sb.storage.from('store-receipts').upload(path,file,{upsert:false,contentType:file.type});
+    if(upload.error){$('submitReceiptBtn').disabled=false;setAuthStatus('Upload error: '+upload.error.message,true);return;}
+    const {error}=await sb.from('receipts').insert({user_id:currentUser.id,amount_lkr:amount,rf_number:rf,receipt_path:path,payment_method:method});
+    $('submitReceiptBtn').disabled=false;
+    if(error){await sb.storage.from('store-receipts').remove([path]);setAuthStatus('Receipt submit වුණේ නැහැ: '+error.message,true);return;}
+    $('receiptAmount').value='';$('rfNumber').value='';$('receiptFile').value='';setAuthStatus('Receipt එක review සඳහා යොමු කළා. ගෙවීම තහවුරු වූ පසු S Code එක ලැබේ.');
+  });
+  $('refreshReceiptsBtn').addEventListener('click',loadAdminReceipts);
+}else{
+  setAuthStatus('Supabase සම්බන්ධ කර නැහැ. supabase-config.js ගොනුවේ Project URL සහ Publishable/anon key ඇතුළත් කරන්න.',true);
+  ['signInBtn','signUpBtn','redeemBtn','submitReceiptBtn'].forEach(id=>$(id).disabled=true);
+}
+
+</script>
+</body>
+</html>
